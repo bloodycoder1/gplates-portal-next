@@ -1,34 +1,40 @@
-// @ts-nocheck -- ported from new-paleomap-maker (non-strict TS); TODO: add types and remove
+
 "use client";
-
 import React, { useEffect } from "react";
-
-const GCombobox = ({ allListItems, currentItem, setCurrentItem }) => {
-  const [listItems, setListItems] = React.useState([]);
+interface GComboboxProps {
+  allListItems: string[];
+  currentItem: string;
+  setCurrentItem: (item: string) => void;
+}
+const GCombobox = ({ allListItems, currentItem, setCurrentItem }:GComboboxProps) => {
+  const [listItems, setListItems] = React.useState<string[]>([]);
   const [showListFlag, setShowListFlag] = React.useState(false);
-  const inputRef = React.useRef(null);
+  const inputRef = React.useRef<HTMLInputElement>(null);
 
   /**
    * set initial value for the input element
    */
   useEffect(() => {
-    if (allListItems.length > 0 && inputRef.current.value == "") {
+   if(inputRef.current){ if (allListItems.length > 0 && inputRef.current.value == "") {
       inputRef.current.value = allListItems[0];
-    }
+    }}
   }, [allListItems]);
 
   /**
    *
    * @param e
    */
-  const onInputChange = (e) => {
+
+  
+  const onInputChange = (e:React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.value.length == 0) {
       setListItems(allListItems);
     } else {
+      // Here the Filtered list was being filtered again thus, Original List has been placed now 
       setListItems(
-        listItems.filter((item: string) => {
-          return item.startsWith(e.target.value);
-        })
+        allListItems.filter((item) =>
+          item.startsWith(e.target.value)
+        )
       );
     }
   };
@@ -37,7 +43,7 @@ const GCombobox = ({ allListItems, currentItem, setCurrentItem }) => {
    *
    * @param e
    */
-  const onInputFocus = (e) => {
+  const onInputFocus = (e:React.FocusEvent<HTMLInputElement>) => {
     setShowListFlag(true);
     setListItems(allListItems);
   };
@@ -46,7 +52,7 @@ const GCombobox = ({ allListItems, currentItem, setCurrentItem }) => {
    *
    * @param e
    */
-  const onInputFocusOut = (e) => {
+  const onInputFocusOut = (e:React.ChangeEvent<HTMLInputElement>) => {
     //setShowListFlag(false);
     if (allListItems.includes(e.target.value)) {
       setCurrentItem(e.target.value);
@@ -55,9 +61,10 @@ const GCombobox = ({ allListItems, currentItem, setCurrentItem }) => {
     }
   };
 
-  const handleItemOnClick = (item) => {
+  const handleItemOnClick = (item:string) => {
     setCurrentItem(item);
-    inputRef.current.value = item;
+   if(inputRef.current)
+     inputRef.current.value = item;
     //console.log(item);
     setShowListFlag(false);
   };

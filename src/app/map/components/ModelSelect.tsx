@@ -1,5 +1,6 @@
-// @ts-nocheck -- ported from new-paleomap-maker (non-strict TS); TODO: add types and remove
-const ModelSelect = ({ modelName, modelChangeHandler }) => {
+import { ModelSelectProps } from "../types/model.type";
+
+const ModelSelect = ({ modelName, modelChangeHandler }:ModelSelectProps) => {
   return (
     <div className="model-select">
       <label

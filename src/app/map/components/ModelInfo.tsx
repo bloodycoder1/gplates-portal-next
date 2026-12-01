@@ -1,7 +1,9 @@
-// @ts-nocheck -- ported from new-paleomap-maker (non-strict TS); TODO: add types and remove
+
+import { ModelInfoProps } from "../types/model.type";
 import { List } from "./ui";
 
-const ModelInfo = ({ modelName, modelList }) => {
+
+const ModelInfo = ({ modelName, modelList } : ModelInfoProps) => {
   let currentModelDesc = "";
   let modelNameLowerCase = modelName.toLowerCase();
   if (modelNameLowerCase in modelList) {

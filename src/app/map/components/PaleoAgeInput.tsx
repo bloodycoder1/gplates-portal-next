@@ -1,12 +1,18 @@
-// @ts-nocheck -- ported from new-paleomap-maker (non-strict TS); TODO: add types and remove
-import React, { useEffect } from "react";
 
-const PaleoAgeInput = ({ paleoAge, paleoAgeChangeHandler }) => {
-  const inputRef = React.useRef(null);
+import React, { useEffect } from "react";
+interface PaleoAgeInput{
+  
+    paleoAge :number,
+    paleoAgeChangeHandler:(paleoAge:number)=>void
+  
+}
+const PaleoAgeInput = ({ paleoAge, paleoAgeChangeHandler }:PaleoAgeInput) => {
+  const inputRef = React.useRef<HTMLInputElement>(null);
 
   //console.log(allListItems);
   useEffect(() => {
-    inputRef.current.value = paleoAge;
+    if(inputRef.current)
+      inputRef.current.value =  String(paleoAge);
   }, [paleoAge]);
 
   return (

@@ -1,5 +1,8 @@
-// @ts-nocheck -- ported from new-paleomap-maker (non-strict TS); TODO: add types and remove
-const ProjSelect = ({ projName, projChangeHandler }) => {
+interface ProjSelect{
+  projName:string,
+  projChangeHandler:(projName:string)=>void
+}
+const ProjSelect = ({ projName, projChangeHandler }:ProjSelect) => {
   return (
     <div className="proj-select">
       <label
